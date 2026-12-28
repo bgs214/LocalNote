@@ -206,7 +206,7 @@ function App() {
       )
 
       setNotes((current) => {
-        const merged = new Map<string, Note>(current.map((note) => [note.id, note]))
+        const merged = new Map<string, Note>(current.map((note) => [note.id, note] as const))
         validNotes.forEach((note) => merged.set(note.id, note))
         return [...merged.values()]
       })
