@@ -355,27 +355,16 @@ function App() {
               </Button>
             </div>
 
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <div className="flex items-center gap-2">
+              <Search className="size-4 text-muted-foreground" />
               <Input
                 ref={searchRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search notes..."
                 aria-label="Search notes"
-                className="pl-9"
               />
-              {query && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Clear search"
-                  className="absolute right-1 top-1/2 size-7 -translate-y-1/2"
-                  onClick={() => setQuery("")}
-                >
-                  <X />
-                </Button>
-              )}
+              {query && <Button variant="ghost" size="icon" aria-label="Clear search" onClick={() => setQuery("")}><X /></Button>}
             </div>
 
             <div className="grid gap-3">
