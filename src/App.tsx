@@ -1,4 +1,4 @@
-import type React from "react"
+import type { ReactNode } from "react"
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react"
 import {
   Archive, ArrowDownToLine, ArrowLeft, Check, CheckCheck, ChevronDown, FileText,
@@ -188,7 +188,7 @@ function App() {
   </div>
 }
 
-function NavButton({icon,label,count,active,onClick}:{icon:React.ReactNode;label:string;count:number;active:boolean;onClick:()=>void}) {
+function NavButton({icon,label,count,active,onClick}:{icon:ReactNode;label:string;count:number;active:boolean;onClick:()=>void}) {
   return <button className={`nav-item ${active?"active":""}`} onClick={onClick}><span className="nav-icon">{icon}</span><span>{label}</span><small>{count}</small></button>
 }
 function NoteItem({note,active,onClick}:{note:Note;active:boolean;onClick:()=>void}) {
