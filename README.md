@@ -1,15 +1,20 @@
 # LocalNote
 
-A calm, local-first note-taking app built with React, Vite, TypeScript, Tailwind CSS v4, and shadcn/ui.
+A local-first note-taking app built with React, Vite, TypeScript, Tailwind CSS v4, and shadcn/ui.
+
+## UI approach
+
+This project uses the **New York** shadcn/ui style with the neutral base color. UI primitives are the standard shadcn component implementations, used with their default variants and sizes. The app has no custom stylesheet for components or visual treatments; the page layout is composed with Tailwind utility classes. `src/index.css` contains only the standard shadcn theme tokens and Tailwind base layer.
 
 ## Features
 
 - Create, edit, search, favorite, archive, restore, and delete notes.
 - Organize notes into Personal, Work, Ideas, and Reading categories.
-- Light and dark themes.
+- Light and dark themes using the standard shadcn theme tokens.
 - Automatic saving to this browser with `localStorage`.
-- Export all notes as a JSON backup, import a backup, and export individual notes as Markdown.
-- Responsive sidebar/editor layout and keyboard shortcuts (`Ctrl/Cmd + K` to search, `Ctrl/Cmd + N` for a new note).
+- Export notes as a JSON backup and import a backup.
+- Export individual notes as Markdown.
+- Responsive layout and keyboard shortcuts (`Ctrl/Cmd + K` to search, `Ctrl/Cmd + N` for a new note).
 
 ## Run locally
 
@@ -29,16 +34,10 @@ npm run preview
 
 ## GitHub Pages
 
-The Vite base path is configured for this repository at `/LocalNote/`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+Vite is configured with the repository base path `/LocalNote/`. The workflow in `.github/workflows/deploy.yml` automatically builds and deploys on pushes to `main`.
 
-In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. Once the workflow completes, visit:
+Live site: https://bgs214.github.io/LocalNote/
 
-https://bgs214.github.io/LocalNote/
+## Storage
 
-## Privacy and storage
-
-Notes are stored in this browser's local storage. They are not uploaded to a server or synced between browsers/devices. Export a JSON backup periodically. Clearing site data for this site will remove locally stored notes.
-
-## UI components
-
-Button, Input, Textarea, Badge, and Separator use the standard shadcn/ui New York component implementations and are composed in the application without altering their component behavior or variants.
+Notes stay in the current browser's local storage. They are not uploaded to GitHub or synchronized between browsers/devices. Export backups regularly. Clearing this site's browser data removes locally stored notes.
