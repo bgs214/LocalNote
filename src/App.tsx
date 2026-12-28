@@ -111,7 +111,7 @@ function App() {
       const incoming = Array.isArray(parsed) ? parsed : parsed.notes
       if (!Array.isArray(incoming)) throw new Error("Invalid backup")
       const valid = incoming.filter((n: unknown): n is Note => !!n && typeof n === "object" && typeof (n as Note).id === "string" && typeof (n as Note).content === "string")
-      setNotes(old => { const map = new Map(old.map(n=>[n.id,n])); valid.forEach(n=>map.set(n.id,n)); return [...map.values()] })
+      setNotes(old => { const map = new Map<string, Note>(old.map(n=>[n.id,n] as const)); valid.forEach(n=>map.set(n.id,n)); return [...map.values()] })
     } catch { window.alert("That file doesn't look like a LocalNote backup.") }
     finally { event.target.value = "" }
   }
