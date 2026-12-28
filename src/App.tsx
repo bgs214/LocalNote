@@ -1,3 +1,4 @@
+import type React from "react"
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react"
 import {
   Archive, ArrowDownToLine, ArrowLeft, Check, CheckCheck, ChevronDown, FileText,
@@ -150,7 +151,7 @@ function App() {
           <div className="search-wrap"><Search size={16}/><Input ref={searchRef} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search notes..." aria-label="Search notes"/>{query?<button className="clear-search" onClick={()=>setQuery("")} aria-label="Clear search"><X size={14}/></button>:<kbd>⌘ K</kbd>}</div>
           <Separator orientation="vertical" className="topbar-separator"/>
           <Button variant="ghost" size="icon" aria-label="Toggle theme" onClick={()=>setTheme(theme==="dark"?"light":"dark")}>{theme==="dark"?<Sun/>:<Moon/>}</Button>
-          <Button variant="ghost" size="icon" aria-label="Export backup" onClick={exportBackup}><ArrowDownToLine/></Button>
+          <Button variant="ghost" size="icon" aria-label="Export backup" onClick={exportBackup}><ArrowDownToLine/></Button><Button variant="ghost" size="icon" aria-label="Import backup" onClick={()=>importRef.current?.click()}><Undo2/></Button>
           <button className="avatar" aria-label="Local profile">B</button>
         </div>
       </header>
